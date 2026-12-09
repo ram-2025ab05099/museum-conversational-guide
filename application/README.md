@@ -30,3 +30,7 @@ After setting the endpoint variables in `.env` (or the process environment), run
 ## Catalogue semantic search
 
 From `application/`, run `python build_index.py` to extract one chunk per exhibit from the generated PDF, embed the chunks, and save `datasets/exhibits.faiss` plus `datasets/index_metadata.json`. Then run `python semantic_search.py "bronze sculpture"` to print the five closest exhibits and cosine similarity scores. Indexing requires the configured embedding endpoint; rebuild the index if the PDF or embedding model changes.
+
+## Visitor interests
+
+Set `SQLITE_DB_PATH` in `.env` to choose the SQLite database file. From `application/`, run `python -m museum_guide.memory` for a standalone save, reopen, retrieve, and clear demonstration using a temporary database.
