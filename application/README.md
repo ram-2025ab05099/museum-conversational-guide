@@ -9,7 +9,7 @@ cd application
 python app.py --visitor-id visitor-1
 ```
 
-Ask exhibit questions, follow up on results, save interests, or ask to list saved interests. Type `exit` to quit. For one question, use `python app.py --visitor-id visitor-1 --message "Show me bronze sculptures"`. Add `--debug` to show classified intents, extracted topics, and exception tracebacks. Build the FAISS index first and configure the LLM and embedding endpoints in `.env`. Conversation context lasts for the CLI session; saved interests persist in SQLite.
+Ask exhibit questions, follow up on results, save interests, list saved interests, or ask for recommendations based on those interests. Type `exit` to quit. For one question, use `python app.py --visitor-id visitor-1 --message "Show me bronze sculptures"`. Add `--debug` to show classified intents, extracted topics, and exception tracebacks. Build the FAISS index first and configure the LLM and embedding endpoints in `.env`. Conversation context lasts for the CLI session; saved interests persist in SQLite.
 
 ## Planned setup
 
