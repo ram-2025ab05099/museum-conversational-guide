@@ -26,3 +26,7 @@ Source: [The Metropolitan Museum of Art Open Access CSV](https://github.com/metm
 ## API client smoke checks
 
 After setting the endpoint variables in `.env` (or the process environment), run `python llm_client.py "Tell me about museum objects"` and `python embedding_client.py "bronze sculpture" "woven textile"`. These commands make real API requests and display the chat response or embedding dimensions. Base URLs should include `/v1` for typical OpenAI-compatible vLLM servers. The same variables work for local and external endpoints.
+
+## Catalogue semantic search
+
+From `application/`, run `python build_index.py` to extract one chunk per exhibit from the generated PDF, embed the chunks, and save `datasets/exhibits.faiss` plus `datasets/index_metadata.json`. Then run `python semantic_search.py "bronze sculpture"` to print the five closest exhibits and cosine similarity scores. Indexing requires the configured embedding endpoint; rebuild the index if the PDF or embedding model changes.

@@ -8,5 +8,4 @@ __pycache__/
 models/
 museum_data/MetObjects.csv
 application/data/generated/
-evidence/*
-!evidence/.gitkeep
+
