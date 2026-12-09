@@ -1,0 +1,1 @@
+"""Related-exhibit recommendation placeholder."""

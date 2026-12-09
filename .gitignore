@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.db
+*.sqlite3
+*.faiss
+models/
+application/data/generated/
+evidence/*
+!evidence/.gitkeep

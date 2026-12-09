@@ -1,0 +1,1 @@
+"""FAISS exhibit search placeholder."""
