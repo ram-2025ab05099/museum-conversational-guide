@@ -2,14 +2,14 @@
 
 Python CLI skeleton for the museum exhibit guide. It is intended to run with either local or external OpenAI-compatible chat and embedding endpoints. Planned components are BGE-M3 embeddings, FAISS search, SQLite visitor memory, and synthetic JSON exhibit data.
 
-## Current placeholder
+## Conversational CLI
 
 ```powershell
 cd application
-python app.py
+python app.py --visitor-id visitor-1
 ```
 
-The command currently prints a placeholder message and exits. No API or model is required at this stage.
+Ask exhibit questions, follow up on results, save interests, or ask to list saved interests. Type `exit` to quit. For one question, use `python app.py --visitor-id visitor-1 --message "Show me bronze sculptures"`. Add `--debug` to show classified intents, extracted topics, and exception tracebacks. Build the FAISS index first and configure the LLM and embedding endpoints in `.env`. Conversation context lasts for the CLI session; saved interests persist in SQLite.
 
 ## Planned setup
 
