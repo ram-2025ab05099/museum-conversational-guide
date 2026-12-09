@@ -15,4 +15,10 @@ The command currently prints a placeholder message and exits. No API or model is
 
 Create a virtual environment, install `requirements.txt`, and copy `.env.example` to `.env` before implementing the modules. Set endpoint URLs, model names, and API keys in `.env` or process environment. Local and external endpoints use the same variables.
 
-Synthetic exhibit records belong in `data/exhibits.json`; visitor records and indexes should be generated at runtime and kept out of Git.
+Visitor records and indexes should be generated at runtime and kept out of Git. The exhibit inventory is generated from the source CSV under `datasets/`.
+
+## Exhibit dataset
+
+Run `python generate_dataset.py` from this directory to rebuild `datasets/exhibits.json` and `datasets/pdf/museum_exhibit_catalogue.pdf` from `../museum_data/MetObjects.csv`. The script selects 100 public-domain records with Indian country or culture metadata, using fixed gallery quotas and stable ordering. Exhibit IDs use the Met Object ID prefixed with `MET-` in both outputs. Gallery labels are synthetic. Descriptions and topics use only fields present in the CSV.
+
+Source: [The Metropolitan Museum of Art Open Access CSV](https://github.com/metmuseum/openaccess). The Met publishes its Open Access dataset under [CC0 1.0](https://github.com/metmuseum/openaccess/blob/master/LICENSE). The original CSV is excluded from Git; generated catalogue records retain a link to each object's Met collection page. See also [The Met's Open Access policy](https://www.metmuseum.org/hubs/open-access).

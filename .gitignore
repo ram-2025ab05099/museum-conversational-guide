@@ -6,6 +6,7 @@ __pycache__/
 *.sqlite3
 *.faiss
 models/
+museum_data/MetObjects.csv
 application/data/generated/
 evidence/*
 !evidence/.gitkeep
