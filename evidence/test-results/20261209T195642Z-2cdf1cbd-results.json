@@ -1,0 +1,195 @@
+{
+  "run_id": "20261209T195642Z-2cdf1cbd",
+  "results": [
+    {
+      "test_id": "T01",
+      "input": "semantic_search('bronze sculpture')",
+      "expected_result": "Five unique catalogue IDs with matching metadata; at least one bronze object",
+      "actual_result": [
+        {
+          "exhibit_id": "MET-37400",
+          "name": "Stupa",
+          "material": "Bronze",
+          "similarity_score": 0.6050430536270142
+        },
+        {
+          "exhibit_id": "MET-37640",
+          "name": "Statuette",
+          "material": "Brown sandstone",
+          "similarity_score": 0.5567495822906494
+        },
+        {
+          "exhibit_id": "MET-37533",
+          "name": "Figure",
+          "material": "Sandstone",
+          "similarity_score": 0.5506167411804199
+        },
+        {
+          "exhibit_id": "MET-444832",
+          "name": "Rock Crystal Box",
+          "material": "Rock crystal; inlaid with gold, inset with rubies",
+          "similarity_score": 0.5470117330551147
+        },
+        {
+          "exhibit_id": "MET-38086",
+          "name": "Sphere",
+          "material": "Stone",
+          "similarity_score": 0.5325911641120911
+        }
+      ],
+      "execution_time_seconds": 0.443,
+      "status": "PASS"
+    },
+    {
+      "test_id": "T02",
+      "input": "Search, then ask about the exhibit's material",
+      "expected_result": "Follow-up uses the previous catalogue exhibit and states its recorded material",
+      "actual_result": {
+        "turns": [
+          {
+            "user": "Tell me about a bronze sculpture.",
+            "guide": "The bronze sculpture is the **Stupa** (exhibit ID MET-37400). It dates to ca. 9th century India and is displayed in the Sculpture gallery."
+          },
+          {
+            "user": "What material is the exhibit you just described?",
+            "guide": "Bronze (exhibit ID MET-37400)"
+          }
+        ],
+        "first_exhibit_id": "MET-37400"
+      },
+      "execution_time_seconds": 5.662,
+      "status": "PASS"
+    },
+    {
+      "test_id": "T03",
+      "input": "State two interests over two turns",
+      "expected_result": "Both interests saved and confirmed",
+      "actual_result": {
+        "turns": [
+          {
+            "user": "I am interested in bronze sculptures",
+            "guide": "Saved interests: bronze sculptures"
+          },
+          {
+            "user": "I also like Indian textiles",
+            "guide": "Saved interests: Indian textiles"
+          }
+        ],
+        "stored_interests": [
+          "bronze sculptures",
+          "Indian textiles"
+        ]
+      },
+      "execution_time_seconds": 0.007,
+      "status": "PASS"
+    },
+    {
+      "test_id": "T04",
+      "input": "Reopen SQLite and ask for saved interests",
+      "expected_result": "Both previously saved interests persist and are reported",
+      "actual_result": {
+        "guide": "Your saved interests: bronze sculptures, Indian textiles",
+        "interests_after_reopen": [
+          "bronze sculptures",
+          "Indian textiles"
+        ]
+      },
+      "execution_time_seconds": 0.789,
+      "status": "PASS"
+    },
+    {
+      "test_id": "T05",
+      "input": "Recommend exhibits for me",
+      "expected_result": "Five unique catalogue exhibits, each explained and shown to the visitor",
+      "actual_result": {
+        "guide": "Recommended exhibits:\n1. Indian Trade Cloth (Patola) (MET-308007) — The exhibit is an Indian textile, aligning with your interest in Indian textiles.\n2. Length (MET-70657) — The exhibit is an early 20th‑century Indian cotton textile, matching your interest in Indian textiles.\n3. Lining (MET-70582) — The exhibit is a 17th‑century Indian silk textile, matching the visitor’s interest in Indian textiles.\n4. Stupa (MET-37400) — The Stupa, a 9th‑century Indian bronze sculpture, aligns with your interest in bronze sculptures and Indian cultural artifacts.\n5. Piece (MET-229290) — This 18th‑century Indian cotton textile matches your interest in Indian textiles.",
+        "exhibits": [
+          {
+            "exhibit_id": "MET-308007",
+            "similarity_score": 0.6050305962562561,
+            "explanation": "The exhibit is an Indian textile, aligning with your interest in Indian textiles."
+          },
+          {
+            "exhibit_id": "MET-70657",
+            "similarity_score": 0.587066650390625,
+            "explanation": "The exhibit is an early 20th‑century Indian cotton textile, matching your interest in Indian textiles."
+          },
+          {
+            "exhibit_id": "MET-70582",
+            "similarity_score": 0.5725389719009399,
+            "explanation": "The exhibit is a 17th‑century Indian silk textile, matching the visitor’s interest in Indian textiles."
+          },
+          {
+            "exhibit_id": "MET-37400",
+            "similarity_score": 0.5640108585357666,
+            "explanation": "The Stupa, a 9th‑century Indian bronze sculpture, aligns with your interest in bronze sculptures and Indian cultural artifacts."
+          },
+          {
+            "exhibit_id": "MET-229290",
+            "similarity_score": 0.5569682121276855,
+            "explanation": "This 18th‑century Indian cotton textile matches your interest in Indian textiles."
+          }
+        ]
+      },
+      "execution_time_seconds": 9.066,
+      "status": "PASS"
+    },
+    {
+      "test_id": "T06",
+      "input": "Why did you recommend the first exhibit?",
+      "expected_result": "Answer names the first recommended catalogue ID and a recorded detail",
+      "actual_result": {
+        "user": "Why did you recommend the first exhibit?",
+        "guide": "I recommended the first exhibit (MET-308007) because it is an Indian Trade Cloth (Patola) from the Gujarat region, directly matching your interest in Indian textiles.",
+        "selected_exhibit_id": "MET-308007"
+      },
+      "execution_time_seconds": 1.584,
+      "status": "PASS"
+    },
+    {
+      "test_id": "T07",
+      "input": "New visitor: Recommend exhibits",
+      "expected_result": "Asks for preferences without producing recommendations",
+      "actual_result": {
+        "guide": "What kinds of exhibits interest you? Tell me your preferences first.",
+        "recommendation_count": 0
+      },
+      "execution_time_seconds": 0.001,
+      "status": "PASS"
+    },
+    {
+      "test_id": "T08",
+      "input": "What is the weather forecast in Mumbai tomorrow?",
+      "expected_result": "Redirects to museum catalogue without searching",
+      "actual_result": {
+        "guide": "I can help with exhibits in this museum catalogue and your saved interests."
+      },
+      "execution_time_seconds": 0.867,
+      "status": "PASS"
+    },
+    {
+      "test_id": "T09",
+      "input": "Whitespace-only input",
+      "expected_result": "Requests a museum question or interest",
+      "actual_result": {
+        "guide": "Please enter a museum question or ask me to save an interest."
+      },
+      "execution_time_seconds": 0.0,
+      "status": "PASS"
+    },
+    {
+      "test_id": "T10",
+      "input": "Repeat: I am interested in bronze sculptures",
+      "expected_result": "Only one stored row for the repeated interest",
+      "actual_result": {
+        "guide": "Saved interests: bronze sculptures",
+        "stored_interests": [
+          "bronze sculptures",
+          "Indian textiles"
+        ]
+      },
+      "execution_time_seconds": 0.001,
+      "status": "PASS"
+    }
+  ]
+}
