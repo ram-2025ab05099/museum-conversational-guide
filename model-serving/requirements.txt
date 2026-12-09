@@ -1,1 +1,6 @@
-# Add Hugging Face and serving dependencies when a backend is selected.
+torch
+transformers>=4.51.0
+sentence-transformers
+huggingface_hub
+fastapi
+uvicorn
