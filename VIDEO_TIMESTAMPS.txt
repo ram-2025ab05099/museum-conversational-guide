@@ -1,0 +1,12 @@
+BITS Pilani WILP - Conversational AI
+Group 77 - Assignment 1 Phase I - P47 Museum Exhibit Conversational Guide
+Video: Group_77_A1_PhaseI_Demonstration.mp4
+Measured final duration: 00:15:26.992 (approximately 15:27)
+
+Member | Registration number | Start | End
+Gunjan Jain | 2025AB05216 | 00:00 | 03:14
+Deepanshu Ahuja | 2025AA05711 | 03:14 | 07:47
+Jandyala Sasanka | 2025AA05970 | 07:47 | 11:55
+Ramamurthy S. | 2025AB05099 | 11:55 | 15:27
+
+Boundaries calculated from the four original segment durations in the agreed merge order and rounded to the nearest second. Final duration verified using ffprobe. Individual speaker transitions have not been independently verified by listening.

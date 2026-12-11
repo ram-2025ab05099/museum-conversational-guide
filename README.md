@@ -74,4 +74,4 @@ Conversation context ends when the CLI process exits; only saved interests persi
 
 ## Team ownership
 
-Group 77 ownership and individual contributions belong in [CONTRIBUTIONS.md](CONTRIBUTIONS.md). That file currently contains placeholders; no individual work is attributed here.
+The agreed Group 77 responsibility allocation, verified Git authorship, source/evidence map and remaining attribution limits are in [CONTRIBUTIONS.md](CONTRIBUTIONS.md). The technical report is available as an [editable DOCX](docs/Group_77_A1_PhaseI_Report.docx) and [submission PDF](docs/Group_77_A1_PhaseI_Report.pdf). [STREAM_LINK.txt](STREAM_LINK.txt) provides the Microsoft Stream demonstration, its 15:27 duration and four member segments; [VIDEO_TIMESTAMPS.txt](VIDEO_TIMESTAMPS.txt) records the measured duration and boundaries. The [Git history export](evidence/git_commit_history.txt) lists commit authors and changed files. [DECLARATIONS.md](DECLARATIONS.md) records the contribution and AI-use declarations. [GITHUB_LINK.txt](GITHUB_LINK.txt) contains the repository URL. GitHub: https://github.com/ram-2025ab05099/museum-conversational-guide.

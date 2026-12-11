@@ -1,0 +1,191 @@
+﻿commit 8a2fcbda329020c1edc002e2d8afa06041a590c8
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-09T22:36:48+05:30
+Subject: chore: initialize P47 museum conversational guide project
+
+A	.gitignore
+A	.idea/.gitignore
+A	.idea/misc.xml
+A	.idea/modules.xml
+A	.idea/museum-conversational-guide.iml
+A	.idea/vcs.xml
+A	CONTRIBUTIONS.md
+A	README.md
+A	application/.env.example
+A	application/README.md
+A	application/app.py
+A	application/data/exhibits.json
+A	application/museum_guide/__init__.py
+A	application/museum_guide/chat.py
+A	application/museum_guide/config.py
+A	application/museum_guide/data.py
+A	application/museum_guide/embeddings.py
+A	application/museum_guide/memory.py
+A	application/museum_guide/recommendations.py
+A	application/museum_guide/search.py
+A	application/requirements.txt
+A	docs/README.md
+A	evidence/.gitkeep
+A	model-serving/README.md
+A	model-serving/download_models.py
+A	model-serving/generate_app_env.py
+A	model-serving/requirements.txt
+A	model-serving/serve_embeddings.py
+A	model-serving/serve_llm.py
+commit 53251afa994c90f851604d479bb8e6bafad3e1aa
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T00:05:12+05:30
+Subject: feat: generate museum exhibit inventory and PDF catalogue
+
+M	.gitignore
+M	application/README.md
+A	application/datasets/exhibits.json
+A	application/datasets/pdf/museum_exhibit_catalogue.pdf
+A	application/generate_dataset.py
+M	application/requirements.txt
+commit 9d92c792dcdc741a3f4c80fc1bb79df35101d7d8
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T00:34:42+05:30
+Subject: feat: integrate configurable LLM and embedding clients
+
+M	application/.env.example
+M	application/README.md
+A	application/embedding_client.py
+A	application/llm_client.py
+commit 5883d61c9a764d1908a6515db4b04ef8f3549146
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T00:43:44+05:30
+Subject: feat: implement PDF-based FAISS indexing and semantic retrieval
+
+M	.gitignore
+M	application/README.md
+A	application/build_index.py
+A	application/datasets/index_metadata.json
+M	application/requirements.txt
+A	application/semantic_search.py
+A	evidence/screenshots/02_llm_inference.png
+A	evidence/screenshots/03_embedding_inference.png
+A	evidence/screenshots/04_faiss_index_generation.png
+A	evidence/screenshots/05_semantic_search.png
+commit 59457203e67722a551c6fc3bf31ec64ca1f57259
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T00:55:46+05:30
+Subject: feat: implement persistent SQLite visitor interest memory
+
+M	application/.env.example
+M	application/README.md
+M	application/museum_guide/memory.py
+A	evidence/screenshots/06_visitor_memory.png
+commit 5a5d8e5b297edac212fd0983ff238f22cc9690d4
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T01:08:14+05:30
+Subject: feat: integrate conversational workflow with semantic retrieval and persistent memory
+
+M	application/README.md
+M	application/app.py
+M	application/museum_guide/chat.py
+A	evidence/screenshots/07_conversational_workflow..png
+A	evidence/screenshots/08_persistent_conversation_memory.png
+commit 8a2112581b4e36017232f16fdd0064a63c0cd47d
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T01:19:06+05:30
+Subject: feat: implement personalized exhibit recommendations with contextual follow-ups
+
+M	application/README.md
+M	application/museum_guide/chat.py
+M	application/museum_guide/recommendations.py
+A	evidence/screenshots/09_personalized_recommendations.png
+A	evidence/screenshots/10_recommendations_without_interests.png
+commit 4ef4ca54f7a31c49b9ba75140c3d9776a4a788d9
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T01:28:29+05:30
+Subject: test: complete functional and negative evaluation with execution evidence
+
+A	application/tests/evaluate.py
+A	evidence/screenshots/11_functional_evaluation.png
+A	evidence/test-results/20261209T195642Z-2cdf1cbd-results.json
+A	evidence/test-results/20261209T195642Z-2cdf1cbd-transcript.txt
+commit 40b14e9d724816aab5cd24c9d1ea9c122d431707
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T02:36:32+05:30
+Subject: feat: support standalone local model serving with validated execution evidence
+
+A	application/.env.k8s
+A	evidence/screenshots/12_local_model_download.png
+A	evidence/screenshots/13_local_llm_server_startup.png
+A	evidence/screenshots/14_local_embedding_server_startup.png
+A	evidence/screenshots/15_local_llm_inference.png
+A	evidence/screenshots/16_local_embedding_inference.png
+A	evidence/screenshots/17_local_application_execution.png
+A	evidence/screenshots/18_local_model_evaluation.png
+A	evidence/test-results/20261209T210445Z-bdcb9cd6-results.json
+A	evidence/test-results/20261209T210445Z-bdcb9cd6-transcript.txt
+M	model-serving/README.md
+M	model-serving/download_models.py
+M	model-serving/generate_app_env.py
+M	model-serving/requirements.txt
+M	model-serving/serve_embeddings.py
+M	model-serving/serve_llm.py
+commit ec309e81db28172b4ddc621dbd160fc7962e81da
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T02:47:03+05:30
+Subject: docs: document system architecture and conversational workflows
+
+A	docs/architecture.md
+commit 97fbe36124893742e911b501fe6bafa7d5854c49
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T02:56:47+05:30
+Subject: docs: finalize project documentation and reproduction instructions
+
+M	README.md
+M	application/.env.example
+M	application/README.md
+commit fe163cf8efeab6dd967a13bd9477bb5862ce72be
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T03:54:07+05:30
+Subject: docs: add Phase I technical report, presentation and contribution matrix
+
+M	.gitignore
+M	CONTRIBUTIONS.md
+A	docs/Group_77_A1_PhaseI_Presentation.pptx
+A	docs/Group_77_A1_PhaseI_Report.docx
+commit a8384da1b33c49fed0718d8a56aa6e32f9df4ad3
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T04:00:36+05:30
+Subject: docs: add Phase I technical report, presentation and contribution matrix
+
+M	docs/Group_77_A1_PhaseI_Presentation.pptx
+commit 04551627e218131d678d3c823c021253af25537b
+Author: ram <ram@nmsworks.co.in>
+Date: 2026-12-10T16:00:24+05:30
+Subject: docs: add Phase I technical report, presentation and contribution matrix
+
+M	docs/Group_77_A1_PhaseI_Report.docx
+A	evidence/screenshots/19_bits_lab_gpu_verification.png
+A	evidence/screenshots/20_bits_lab_model_download.png
+A	evidence/screenshots/21_bits_lab_llm_startup.png
+A	evidence/screenshots/22_bits_lab_embedding_startup.png
+A	evidence/screenshots/23_bits_lab_application_execution.png
+A	evidence/screenshots/24_bits_lab_evaluation.png
+commit 962b318b215e5c9009a75d7afb607d59537f5f4e
+Author: 2025aa05711-eng <2025aa05711@wilp.bits-pilani.ac.in>
+Date: 2026-12-11T00:04:12+05:30
+Subject: evaluate semantic retrieval across exhibit topics
+
+A	application/tests/test_retrieval.py
+commit 17dae2d1fae6d0f612dc12121962af7114abc7ef
+Author: Gunjan Jain <2025ab05216@wilp.bits-pilani.ac.in>
+Date: 2026-12-11T01:04:02+05:30
+Subject: test: validate museum catalogue integrity
+
+A	application/tests/test_dataset.py
+commit 6b503f45c5b0f4a623b9c263e7acb29247a4e059
+Author: 2025AA05970 <2025aa05970@wilp.bits-pilani.ac.in>
+Date: 2026-12-11T02:24:55+05:30
+Subject: test: validate conversation context and visitor memory
+
+A	application/tests/test_conversation.py
+commit 2ae18f181be522f71685cbd933358bd60975eae2
+Author: 2025AA05970 <2025aa05970@wilp.bits-pilani.ac.in>
+Date: 2026-12-11T03:35:08+05:30
+Subject: Merge pull request #2 from ram-2025ab05099/feature/sasanka-contribution
