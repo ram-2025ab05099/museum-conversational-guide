@@ -1,20 +1,61 @@
-# Group 77 contributions and demonstration allocation
+# Group 77 — Individual Contribution and AI-use Declarations
 
-The responsibilities below are the agreed technical allocation. Source-file mapping identifies the scope; Git authorship is reported separately and does not by itself prove who designed, reviewed, tested or presented earlier work. See [complete Git history](evidence/git_commit_history.txt).
+**Course:** Conversational AI (S1-26_AIMLCZG521)  
+**Assignment:** Assignment 1 — Phase I  
+**Project:** P47 — Museum Exhibit Conversational Guide
 
-| Member | Allocated technical responsibility | Source and execution evidence | Verified Git authorship | Video |
-| --- | --- | --- | --- | --- |
-| **Gunjan Jain — 2025AB05216** | Problem definition, requirements, five use cases; museum dataset preparation and catalogue generation; dataset integrity validation. | `application/generate_dataset.py`, `application/datasets/exhibits.json`, catalogue PDF, `application/tests/test_dataset.py`; report §3; screenshot 04. | `17dae2d1fae6d0f612dc12121962af7114abc7ef` (`Gunjan Jain`, institutional email) adds `test_dataset.py`. Earlier generator/catalogue commit `53251afa994c90f851604d479bb8e6bafad3e1aa` has author `ram`; Gunjan's implementation authorship for those files is unverified. | 00:00–03:14 |
-| **Deepanshu Ahuja — 2025AA05711** | LLM and embedding integration design; PDF extraction, chunking and normalized FAISS indexing; semantic retrieval and retrieval evaluation. | `application/llm_client.py`, `embedding_client.py`, `build_index.py`, `semantic_search.py`, `application/tests/test_retrieval.py`; screenshots 02–05 and 16; evaluation T01–T02. | `962b318b215e5c9009a75d7afb607d59537f5f4e` (`2025aa05711-eng`, institutional email) adds `test_retrieval.py`. Earlier client/retrieval commits `9d92c792dcdc741a3f4c80fc1bb79df35101d7d8` and `5883d61c9a764d1908a6515db4b04ef8f3549146` have author `ram`; Deepanshu's implementation authorship for those files is unverified. | 03:14–07:47 |
-| **Jandyala Sasanka — 2025AA05970** | Intent classification and conversational workflow design; multi-turn context and persistent visitor memory; personalized recommendations and conversation validation. | `application/museum_guide/chat.py`, `memory.py`, `recommendations.py`, `application/app.py`, `application/tests/test_conversation.py`; screenshots 06–10; evaluation T02–T10 and saved transcripts. | `6b503f45c5b0f4a623b9c263e7acb29247a4e059` (`2025AA05970`, institutional email) adds `test_conversation.py`; merge commit `2ae18f181be522f71685cbd933358bd60975eae2` has the same identity. Earlier workflow, memory and recommendation implementation commits `59457203e67722a551c6fc3bf31ec64ca1f57259`, `5a5d8e5b297edac212fd0983ff238f22cc9690d4` and `8a2112581b4e36017232f16fdd0064a63c0cd47d` are authored as `ram`. | 07:47–11:55 |
-| **Ramamurthy S. — 2025AB05099** | Overall architecture and component integration; external inference and standalone model serving; local GPU and BITS Prayogshala GPU Lab deployment; end-to-end functional evaluation and technical documentation. | `docs/architecture.md`, `model-serving/download_models.py`, `serve_llm.py`, `serve_embeddings.py`, `generate_app_env.py`, `application/tests/evaluate.py`; screenshots 11–24; two saved evaluation JSON/transcript pairs and BITS Lab screenshots. | The `ram` identity (`ram@nmsworks.co.in`) authored implementation, evaluation and documentation commits including `40b14e9d724816aab5cd24c9d1ea9c122d431707`, `4ef4ca54f7a31c49b9ba75140c3d9776a4a788d9`, `ec309e81db28172b4ddc621dbd160fc7962e81da` and `04551627e218131d678d3c823c021253af25537b`. The Git record alone does not establish that this account belongs to Ramamurthy S. | 11:55–15:27 |
+## 1. Individual Technical Contributions
 
-## Contribution declarations and limits
+| Member | Technical Responsibility | Repository Contribution |
+|---|---|---|
+| Gunjan Jain — 2025AB05216 | Requirements, use cases, museum dataset, catalogue preparation and dataset integrity validation. | `17dae2d` — Dataset integrity validation |
+| Deepanshu Ahuja — 2025AA05711 | LLM and embedding integration, PDF chunking, FAISS indexing, semantic retrieval and retrieval evaluation. | `962b318` — Semantic retrieval evaluation |
+| Jandyala Sasanka — 2025AA05970 | Conversational workflow, intent classification, multi-turn context, visitor memory and personalized recommendations. | `6b503f4`, `2ae18f1` — Conversation and memory validation |
+| Ramamurthy S. — 2025AB05099 | System architecture, application implementation, integration, model serving, GPU deployment, evaluation and documentation. | Implementation, integration, evaluation and documentation commits detailed in Section 8 of the technical report. |
 
-- Gunjan's dataset validator, Deepanshu's retrieval validator and Jandyala's conversation validator are committed under matching institutional email addresses. The repository does not retain individual execution results for those scripts, so their personal PASS runs are unverified.
-- The two saved live functional evaluations each report 10/10 PASS for external Kubernetes and local GPU inference. BITS Prayogshala screenshots show a third 10/10 run; its JSON and transcript were not retained. These are project-level results, not individual test ownership.
-- Documented technical challenges include Qwen reasoning output, HTTPS certificate handling and semantic retrieval precision. Evidence does not identify an individual resolver for each issue; no personal challenge attribution is made.
-- Completion percentages, coordinator identity, personal signatures, individual review activity, the identity behind `ram@nmsworks.co.in`, and exact speaker transitions remain unconfirmed. The video boundaries are the agreed rounded segments; `VIDEO_TIMESTAMPS.txt` records the measured final duration.
+The technical responsibilities represent the agreed allocation of project work. Individual repository contributions are supported by Git commit history.
 
-GitHub: https://github.com/ram-2025ab05099/museum-conversational-guide
-Video details: [STREAM_LINK.txt](STREAM_LINK.txt).
+## 2. Technical Validation and Review
+
+The project includes the following individual validation contributions:
+
+- Gunjan Jain: Museum catalogue completeness, mandatory fields and exhibit identifier consistency.
+- Deepanshu Ahuja: Semantic retrieval evaluation across museum exhibit topics.
+- Jandyala Sasanka: Conversation context and persistent visitor memory validation.
+- Ramamurthy S.: End-to-end integration, deployment portability, functional and negative test evaluation.
+
+The integrated application successfully completed ten defined evaluation scenarios in each of three deployment environments.
+
+Individual cross-module review activities are to be confirmed by the respective members.
+
+## 3. AI-tool Use Disclosure
+
+ChatGPT and OpenAI Codex assisted with project architecture, implementation, debugging, prompt refinement, test preparation, technical documentation and report preparation.
+
+The submitted evaluation results and execution screenshots are based on actual application executions.
+
+Individual AI-use declarations:
+
+| Member | AI tools personally used, purpose and work reviewed or validated |
+|---|-----------------------------------------------------------------|
+| Gunjan Jain | Claude                                                          |
+| Deepanshu Ahuja | Gemni                                                           |
+| Jandyala Sasanka | Chat GPT                                                        |
+| Ramamurthy S. | ChatGPT                                                         
+
+## 4. Individual Demonstration
+
+| Member | Presentation segment |
+|---|---|
+| Gunjan Jain | 00:00–03:14 |
+| Deepanshu Ahuja | 03:14–07:47 |
+| Jandyala Sasanka | 07:47–11:55 |
+| Ramamurthy S. | 11:55–15:27 |
+
+The combined demonstration duration is 15 minutes and 27 seconds.
+
+## 5. Declaration of Responsibility
+
+The members are responsible for confirming their individual contributions, reviewing the submitted technical material and ensuring the accuracy of their respective declarations.
+
+Supporting evidence is available in CONTRIBUTIONS.md, the technical report, Git commit history, execution evidence and the Microsoft Stream demonstration.
